@@ -11,6 +11,7 @@ Each animation lives in its own self-contained folder under [`animations/`](anim
 | # | Name | Style & Tech | Key Features | Source |
 |---|------|--------------|--------------|--------|
 | 01 | **Living Seasons Diorama** | WebGL 2.0 · GLSL ES 3.0 · TypeScript · Web Audio API | 120 FPS target, 4-season continuous cycle (Spring → Summer → Autumn → Winter), procedural ancient tree & bark, 4,200 instanced foliage clusters, 240 Hz wooden swing physics, distorted lake reflections, volumetric god rays, GPU particle pool, 4K PNG & offline 120 FPS `.tar` export | [`animations/01-living-seasons-diorama`](animations/01-living-seasons-diorama/) |
+| 02 | **ASCII 3D Christmas Tree** | WebGL 2.0 · GLSL Font Atlas · TypeScript · Web Audio API | Real-time 3D Z-buffered ASCII point-cloud rotation, multi-stage choreography (snowfall → pine whorls → gold garland → 3D baubles → twinkling fairy lights → wrapped presents → starburst star → typewriter banner), circular bloom glow, live scrolling syntax-highlighted code showcase, optional holiday chimes | [`animations/02-ascii-christmas-tree`](animations/02-ascii-christmas-tree/) |
 
 ---
 
@@ -42,6 +43,19 @@ A living pixel-art landscape painting featuring an ancient tree, hanging vines, 
 </table>
 
 See [`animations/01-living-seasons-diorama/README.md`](animations/01-living-seasons-diorama/README.md) for shader details, keyboard shortcuts, and offline 120 FPS FFmpeg encoding instructions.
+
+---
+
+## 02 · ASCII 3D Christmas Tree — Visual Overview
+
+A 3D rotating ASCII art Christmas tree choreography on a starry snowfall night sky, paired with a live auto-scrolling syntax-highlighted code panel (`christmas_tree.ts`).
+
+<p align="center">
+  <img src="assets/previews/02-ascii-christmas-tree/preview.webp" alt="ASCII 3D Christmas Tree" width="420" /><br/>
+  <strong>ASCII 3D Christmas Tree</strong> — 3D Z-buffered ASCII glyphs, radial star &amp; fairy-light bloom, wrapped gifts, and typewriter banner
+</p>
+
+See [`animations/02-ascii-christmas-tree/README.md`](animations/02-ascii-christmas-tree/README.md) for choreography stages and controls.
 
 ---
 
