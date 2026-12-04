@@ -1,0 +1,84 @@
+# Pixel & Shader Animations
+
+A growing collection of real-time, 100% procedural pixel-art, WebGL 2.0, GLSL shader, and GPU-accelerated animations built entirely in code — with zero prerecorded videos or external raster assets.
+
+Each animation lives in its own self-contained folder under [`animations/`](animations/) with a distinct creative name, full source code, shaders, tests, and local documentation.
+
+---
+
+## Animations Catalog
+
+| # | Name | Style & Tech | Key Features | Source |
+|---|------|--------------|--------------|--------|
+| 01 | **Living Seasons Diorama** | WebGL 2.0 · GLSL ES 3.0 · TypeScript · Web Audio API | 120 FPS target, 4-season continuous cycle (Spring → Summer → Autumn → Winter), procedural ancient tree & bark, 4,200 instanced foliage clusters, 240 Hz wooden swing physics, distorted lake reflections, volumetric god rays, GPU particle pool, 4K PNG & offline 120 FPS `.tar` export | [`animations/01-living-seasons-diorama`](animations/01-living-seasons-diorama/) |
+
+---
+
+## 01 · Living Seasons Diorama — Visual Overview
+
+A living pixel-art landscape painting featuring an ancient tree, hanging vines, wooden swing, tranquil turquoise lake, distant mountains, wildflower meadow, and volumetric sunbeams transforming seamlessly across all four seasons inside a single persistent environment.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/previews/01-living-seasons-diorama/spring.webp" alt="Living Seasons Diorama — Spring" width="100%" /><br/>
+      <strong>Spring</strong> — Fresh green canopy, cherry blossom accents, wildflowers &amp; butterflies
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/previews/01-living-seasons-diorama/summer.webp" alt="Living Seasons Diorama — Summer" width="100%" /><br/>
+      <strong>Summer</strong> — Dense emerald foliage, golden sunbeams &amp; sparkling lake reflections
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/previews/01-living-seasons-diorama/autumn.webp" alt="Living Seasons Diorama — Autumn" width="100%" /><br/>
+      <strong>Autumn</strong> — Amber &amp; crimson leaves, fluttering leaf fall &amp; warm golden light
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/previews/01-living-seasons-diorama/winter.webp" alt="Living Seasons Diorama — Winter" width="100%" /><br/>
+      <strong>Winter</strong> — Bare snow-topped branches, snow-capped swing, snowfall &amp; shoreline ice
+    </td>
+  </tr>
+</table>
+
+See [`animations/01-living-seasons-diorama/README.md`](animations/01-living-seasons-diorama/README.md) for shader details, keyboard shortcuts, and offline 120 FPS FFmpeg encoding instructions.
+
+---
+
+## Quick Start
+
+Pick any animation folder under `animations/` and run it locally with `pnpm`:
+
+```bash
+cd animations/01-living-seasons-diorama
+pnpm install
+pnpm dev
+```
+
+Run typechecking, unit tests, and production build:
+
+```bash
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+---
+
+## Repository Structure & Adding New Animations
+
+```text
+pixel-and-shader-animations/
+├── README.md
+├── assets/
+│   └── previews/
+│       └── 01-living-seasons-diorama/   # Preview images for README gallery
+└── animations/
+    ├── 01-living-seasons-diorama/       # First procedural animation project
+    └── 02-<next-unique-animation-name>/ # Future standalone animations
+```
+
+When adding a new animation:
+1. Create a uniquely named directory under `animations/<NN>-<slug>/`.
+2. Include its own `README.md`, runnable source code, shaders, and tests.
+3. Add preview captures under `assets/previews/<NN>-<slug>/` and append an entry to the **Animations Catalog** table above.
