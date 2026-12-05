@@ -12,6 +12,7 @@ Each animation lives in its own self-contained folder under [`animations/`](anim
 |---|------|--------------|--------------|--------|
 | 01 | **Living Seasons Diorama** | WebGL 2.0 · GLSL ES 3.0 · TypeScript · Web Audio API | 120 FPS target, 4-season continuous cycle (Spring → Summer → Autumn → Winter), procedural ancient tree & bark, 4,200 instanced foliage clusters, 240 Hz wooden swing physics, distorted lake reflections, volumetric god rays, GPU particle pool, 4K PNG & offline 120 FPS `.tar` export | [`animations/01-living-seasons-diorama`](animations/01-living-seasons-diorama/) |
 | 02 | **ASCII 3D Christmas Tree** | WebGL 2.0 · GLSL Font Atlas · TypeScript · Web Audio API | Real-time 3D Z-buffered ASCII point-cloud rotation, multi-stage choreography (snowfall → pine whorls → gold garland → 3D baubles → twinkling fairy lights → wrapped presents → starburst star → typewriter banner), circular bloom glow, live scrolling syntax-highlighted code showcase, optional holiday chimes | [`animations/02-ascii-christmas-tree`](animations/02-ascii-christmas-tree/) |
+| 03 | **ASCII Magic Studio** | Vanilla ES Modules · HTML5 Canvas 2D · Halftone &amp; Glyph Atlas | All 734 animated ASCII art pieces across 24 categories from `kailashsr38/ascii-magic-art`, 3 themes (*Obsidian*, *Phosphor*, *Paper*), 11 character looks + custom ramps, CRT glow, PNG wallpaper presets, WebM loop recording, and live GitHub Pages site (`https://1227akash.github.io/pixel-and-shader-animations/`) | [`animations/03-ascii-magic-studio`](animations/03-ascii-magic-studio/) |
 
 ---
 

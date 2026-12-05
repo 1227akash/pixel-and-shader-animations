@@ -1,0 +1,15 @@
+{
+  "name": "ascii-magic-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kinetic ASCII Exhibition & Studio powered by kailashsr38/ascii-magic-art (734 pieces)",
+  "scripts": {
+    "build:catalog": "node scripts/build-catalog.mjs",
+    "start": "node server.mjs",
+    "test": "node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
