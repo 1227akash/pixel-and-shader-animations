@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASCII Magic Studio — 734 Kinetic ASCII &amp; Halftone Pieces</title>
+    <meta
+      name="description"
+      content="Explore, restyle, customize, and export all 734 animated ASCII art pieces from kailashsr38/ascii-magic-art in 11 character looks."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-badge" id="brand-live-badge" aria-hidden="true">⌘</div>
+          <div class="brand-text">
+            <span class="brand-title">ASCII MAGIC // STUDIO</span>
+            <span class="brand-sub">734 live pieces · 24 categories · 11 looks</span>
+          </div>
+        </div>
+
+        <nav class="header-nav" aria-label="Studio controls">
+          <div class="theme-switcher" role="group" aria-label="Color theme">
+            <button type="button" class="theme-btn is-active" data-theme-btn="obsidian">Obsidian</button>
+            <button type="button" class="theme-btn" data-theme-btn="phosphor">Phosphor</button>
+            <button type="button" class="theme-btn" data-theme-btn="paper">Paper</button>
+          </div>
+          <button type="button" class="btn-ghost" id="btn-nav-favs">★ Favorites (<span id="fav-count">0</span>)</button>
+          <button type="button" class="btn-ghost" id="btn-open-docs">CLI &amp; Docs</button>
+          <button type="button" class="btn-primary" id="btn-surprise">Surprise Me ✦</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Kinetic ASCII Exhibition &amp; Export Studio</span>
+            </div>
+            <h1 class="hero-title">
+              Living ASCII art, <span class="serif-italic">restyled</span> in real time.
+            </h1>
+            <p class="hero-desc">
+              Every single procedural scene, 3D solid, UI screen, halftone landscape, and terminal animation from
+              <code>kailashsr38/ascii-magic-art</code> — rendered live in your browser with instant Look switching,
+              custom ramps, wallpaper PNGs, and WebM loop recording.
+            </p>
+
+            <div class="hero-search-wrap">
+              <span class="search-icon" aria-hidden="true">&gt;_</span>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Search 734 pieces by name, tag, city, or effect…"
+                aria-label="Search ASCII pieces"
+              />
+              <button type="button" id="search-clear" class="search-clear" hidden aria-label="Clear search">✕</button>
+              <kbd class="search-kbd">/</kbd>
+            </div>
+
+            <div class="quick-picks">
+              <span class="quick-label">Spotlight:</span>
+              <button type="button" class="quick-chip" data-quick-slug="moonlit-sea">moonlit-sea</button>
+              <button type="button" class="quick-chip" data-quick-slug="spinning-torus">spinning-torus</button>
+              <button type="button" class="quick-chip" data-quick-slug="matrix-rain">matrix-rain</button>
+              <button type="button" class="quick-chip" data-quick-slug="taj-mahal-dawn">taj-mahal-dawn</button>
+              <button type="button" class="quick-chip" data-quick-slug="sleeping-cat">sleeping-cat</button>
+              <button type="button" class="quick-chip" data-quick-slug="black-hole">black-hole</button>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <strong>734</strong>
+                <span>Animated Pieces</span>
+              </div>
+              <div class="stat-item">
+                <strong>24</strong>
+                <span>Curated Categories</span>
+              </div>
+              <div class="stat-item">
+                <strong>11</strong>
+                <span>Live Looks + Custom</span>
+              </div>
+              <div class="stat-item">
+                <strong>9</strong>
+                <span>Wallpaper Presets</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-showcase">
+            <div class="showcase-bar">
+              <div>
+                <div class="showcase-title" id="hero-piece-name">Loading spotlight…</div>
+                <div class="showcase-meta" id="hero-piece-meta">Initializing canvas runtime</div>
+              </div>
+              <button type="button" class="btn-chip" id="hero-shuffle">↻ Shuffle</button>
+            </div>
+            <div class="hero-stage" id="hero-stage">
+              <div class="stage-skeleton">Loading live ASCII piece…</div>
+            </div>
+            <div class="showcase-footer">
+              <div class="hero-look-pills" id="hero-look-pills"></div>
+              <div class="showcase-actions">
+                <button type="button" class="btn-primary" id="hero-open-studio">Open in Studio →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar-wrap" aria-label="Categories and filters">
+        <div class="container">
+          <div class="category-rail" id="category-rail"></div>
+          <div class="controls-bar">
+            <p class="category-blurb" id="category-blurb"></p>
+            <div class="filter-selects">
+              <select id="filter-look" class="select-input" aria-label="Global look override"></select>
+              <select id="filter-type" class="select-input" aria-label="Filter by piece type">
+                <option value="all">Type: All</option>
+                <option value="halftone">Halftone / Photo</option>
+                <option value="text">Character / Text</option>
+                <option value="params">Interactive Params</option>
+                <option value="favorites">Favorites ★</option>
+              </select>
+              <select id="filter-sort" class="select-input" aria-label="Sort pieces">
+                <option value="curated">Sort: Default</option>
+                <option value="az">Name: A → Z</option>
+                <option value="za">Name: Z → A</option>
+                <option value="fps">FPS: High → Low</option>
+                <option value="grid">Grid: Largest First</option>
+              </select>
+              <select id="filter-playback" class="select-input" aria-label="Gallery playback mode">
+                <option value="auto">Cards: Live (Viewport)</option>
+                <option value="still">Cards: Paused Stills</option>
+              </select>
+              <span class="gallery-count" id="gallery-count"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-section" id="gallery-section">
+        <div class="container">
+          <div class="gallery-grid" id="gallery-grid"></div>
+          <div class="gallery-footer">
+            <button type="button" class="btn-pill" id="btn-load-more" hidden>Load more</button>
+            <div class="gallery-sentinel" id="gallery-sentinel" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          Development by <strong>Akash</strong> · Built from
+          <a href="https://github.com/1227akash" target="_blank" rel="noopener noreferrer"><strong>@1227akash</strong></a>
+          · Zero-dependency ES modules · Client-side canvas &amp; halftone rendering.
+        </div>
+        <div>
+          MIT License · <code>ocean-sunset</code> &amp; <code>starry-ridge</code> follow Unsplash License (see
+          <code>NOTICE</code>).
+        </div>
+      </div>
+    </footer>
+
+    <!-- Interactive Studio Modal -->
+    <div class="studio-modal" id="studio-modal" hidden></div>
+
+    <!-- CLI & Embed Docs Modal -->
+    <div class="studio-modal" id="docs-modal" hidden>
+      <div class="studio-backdrop" data-close-docs></div>
+      <div class="studio-dialog docs-dialog" role="dialog" aria-modal="true" aria-labelledby="docs-title">
+        <header class="studio-header">
+          <div>
+            <div class="studio-eyebrow">CLI · Web Component · License</div>
+            <h2 id="docs-title">Use ASCII Magic Art Anywhere</h2>
+          </div>
+          <button type="button" class="btn-close" data-close-docs aria-label="Close docs">✕</button>
+        </header>
+        <div class="docs-body">
+          <div class="control-block">
+            <h4>1. Browse &amp; Play in Terminal</h4>
+            <pre class="code-box">npx ascii-magic-art
+npx ascii-magic-art moonlit-sea --look=dots
+npx ascii-magic-art sleeping-cat --frame</pre>
+          </div>
+          <div class="control-block">
+            <h4>2. Drop into Any Web Page</h4>
+            <pre class="code-box">&lt;script type="module" src="./vendor/ascii-magic-art/runtime/ascii.js"&gt;&lt;/script&gt;
+&lt;ascii-art piece="moonlit-sea" look="dots" size="12"&gt;&lt;/ascii-art&gt;</pre>
+          </div>
+          <div class="control-block">
+            <h4>3. License &amp; Attribution</h4>
+            <p class="hint-text">
+              All code and 732 pieces are released under the MIT License. Two photo-based scenes
+              (<code>ocean-sunset</code> and <code>starry-ridge</code>) retain the Unsplash License of their source
+              photographs as documented in <code>vendor/ascii-magic-art/NOTICE</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
